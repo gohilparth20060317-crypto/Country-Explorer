@@ -1,0 +1,950 @@
+/* ============================================================
+   COUNTRY EXPLORER — UPGRADED GLOBAL STYLESHEET
+   Aesthetic: Luxury Editorial · Dark-Glass · Cinematic
+   Fonts: Playfair Display (display) + DM Sans (body)
+   Author: Upgraded CSS System
+   ============================================================ */
+
+/* ── 1. GOOGLE FONTS IMPORT ─────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+
+/* ── 2. DESIGN TOKENS (CSS CUSTOM PROPERTIES) ────────────── */
+:root {
+  /* --- Color Palette --- */
+  --clr-bg-deep:       #07090f;          /* Deepest background layer          */
+  --clr-bg-base:       #0d1117;          /* Page background                   */
+  --clr-bg-surface:    #111827;          /* Card / panel surface              */
+  --clr-bg-elevated:   #1a2235;          /* Hover / elevated card             */
+  --clr-border:        rgba(255,255,255,0.07); /* Subtle glass border          */
+  --clr-border-hover:  rgba(255,255,255,0.16); /* Hover border                */
+
+  /* Gold accent system */
+  --clr-gold-300:      #f5d98b;
+  --clr-gold-400:      #e8c660;
+  --clr-gold-500:      #c9a227;          /* Primary accent                    */
+  --clr-gold-600:      #a07c10;
+
+  /* Text hierarchy */
+  --clr-text-primary:  #f0f4ff;
+  --clr-text-secondary:#8b97b0;
+  --clr-text-muted:    #4a5568;
+
+  /* Semantic */
+  --clr-blue:          #3b7eff;
+  --clr-blue-glow:     rgba(59, 126, 255, 0.30);
+
+  /* --- Typography --- */
+  --font-display:      'Playfair Display', Georgia, serif;
+  --font-body:         'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+
+  /* --- Spacing Scale (8pt grid) --- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  /* --- Radius --- */
+  --radius-sm:  8px;
+  --radius-md:  16px;
+  --radius-lg:  24px;
+  --radius-xl:  32px;
+  --radius-pill:9999px;
+
+  /* --- Shadows --- */
+  --shadow-card:  0 4px 24px rgba(0,0,0,0.55), 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-hover: 0 16px 48px rgba(0,0,0,0.65), 0 0 0 1px var(--clr-border-hover);
+  --shadow-glow:  0 0 32px rgba(201,162,39,0.18);
+  --shadow-badge: 0 2px 8px rgba(0,0,0,0.4);
+
+  /* --- Transitions --- */
+  --ease-smooth:  cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast:     180ms;
+  --dur-base:     300ms;
+  --dur-slow:     500ms;
+}
+
+/* ── 3. RESET & BASE ─────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--clr-text-primary);
+  background-color: var(--clr-bg-base);
+
+  /* Layered mesh-gradient atmosphere */
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%,  rgba(59,126,255,0.12)  0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 110%,  rgba(201,162,39,0.09)  0%, transparent 55%),
+    radial-gradient(ellipse 100% 80% at 50%  50%,  rgba(7,9,15,1)          0%, transparent 100%);
+
+  min-height: 100vh;
+
+  /* Subtle noise grain overlay via pseudo on body */
+  position: relative;
+}
+
+/* Grain texture overlay (pure CSS, no extra element needed in HTML) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  /* SVG-based noise grain — renders in all browsers */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 1;
+}
+
+/* Make all direct children of body stack above the grain */
+body > * { position: relative; z-index: 1; }
+
+/* ── 4. CUSTOM SCROLLBAR ─────────────────────────────────── */
+::-webkit-scrollbar               { width: 6px; height: 6px; }
+::-webkit-scrollbar-track         { background: var(--clr-bg-deep); }
+::-webkit-scrollbar-thumb         { background: var(--clr-gold-600); border-radius: var(--radius-pill); }
+::-webkit-scrollbar-thumb:hover   { background: var(--clr-gold-500); }
+
+/* ── 5. LAYOUT CONTAINER ─────────────────────────────────── */
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--sp-8);
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0 var(--sp-5); }
+}
+
+/* ── 6. GLOBAL TYPOGRAPHY ────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--clr-text-primary);
+}
+
+p { color: var(--clr-text-secondary); }
+
+/* ── 7. HEADER / HERO SECTION ────────────────────────────── */
+.site-header {
+  padding: var(--sp-10) 0 var(--sp-6);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative horizontal rule under header */
+.site-header::after {
+  content: '';
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--clr-gold-600), transparent);
+  margin-top: var(--sp-6);
+  opacity: 0.5;
+}
+
+/* Logo mark beside title */
+.logo-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--clr-gold-500), var(--clr-gold-300));
+  box-shadow: 0 0 24px rgba(201,162,39,0.4);
+  flex-shrink: 0;
+}
+
+.site-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--clr-text-primary);
+
+  /* Gold shimmer on the word */
+  background: linear-gradient(120deg, #f0f4ff 30%, var(--clr-gold-300) 60%, #f0f4ff 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  animation: shimmer-title 6s linear infinite;
+}
+
+@keyframes shimmer-title {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+.site-subtitle {
+  font-size: 0.95rem;
+  color: var(--clr-text-secondary);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  margin-top: var(--sp-1);
+}
+
+/* ── 8. SEARCH & FILTER BAR ──────────────────────────────── */
+.header-actions {
+  display: flex;
+  gap: var(--sp-4);
+  align-items: center;
+  flex-wrap: wrap;
+  margin: var(--sp-8) 0 var(--sp-6);
+}
+
+/* Glass search pill */
+.search-bar {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-pill);
+  padding: var(--sp-2) var(--sp-6);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  flex: 1;
+  min-width: 260px;
+  transition: border-color var(--dur-base) var(--ease-smooth),
+              box-shadow    var(--dur-base) var(--ease-smooth);
+}
+
+/* Focus state — gold ring */
+.search-bar:focus-within {
+  border-color: var(--clr-gold-600);
+  box-shadow: 0 0 0 3px rgba(201,162,39,0.15), var(--shadow-card);
+}
+
+/* Search icon */
+.search-bar .search-icon {
+  color: var(--clr-gold-500);
+  flex-shrink: 0;
+  transition: transform var(--dur-fast) var(--ease-bounce);
+}
+.search-bar:focus-within .search-icon {
+  transform: scale(1.15);
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  padding: 14px 0;
+  background: transparent;
+  color: var(--clr-text-primary);
+  caret-color: var(--clr-gold-400);
+}
+
+.search-bar input::placeholder {
+  color: var(--clr-text-muted);
+  font-style: italic;
+}
+
+/* Region filter select — glass pill */
+.filter-select {
+  padding: 14px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--clr-border);
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--clr-text-primary);
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+
+  /* Custom chevron using gold color */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c9a227' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 44px;
+
+  transition: border-color var(--dur-base) var(--ease-smooth),
+              box-shadow    var(--dur-base) var(--ease-smooth);
+}
+
+.filter-select:hover,
+.filter-select:focus {
+  border-color: var(--clr-gold-600);
+  box-shadow: 0 0 0 3px rgba(201,162,39,0.12);
+}
+
+/* Dropdown options (system-rendered, base theming only) */
+.filter-select option {
+  background: var(--clr-bg-surface);
+  color: var(--clr-text-primary);
+}
+
+/* ── 9. RESULTS COUNT LABEL ──────────────────────────────── */
+.results-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clr-text-muted);
+  margin-bottom: var(--sp-4);
+}
+
+.results-label span {
+  color: var(--clr-gold-400);
+}
+
+/* ── 10. BUTTONS ─────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  border: none;
+  transition: all var(--dur-base) var(--ease-smooth);
+  letter-spacing: 0.02em;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Shimmer sweep on hover */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 40%, rgba(255,255,255,0.12) 50%, transparent 60%);
+  transform: translateX(-100%);
+  transition: transform 0.5s var(--ease-smooth);
+}
+.btn:hover::after { transform: translateX(100%); }
+
+/* Primary — gold gradient */
+.btn-primary {
+  background: linear-gradient(135deg, var(--clr-gold-500), var(--clr-gold-400));
+  color: #07090f;
+  box-shadow: 0 4px 20px rgba(201,162,39,0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(201,162,39,0.5);
+}
+
+.btn-primary:active { transform: translateY(0); }
+
+/* Outline — glass border */
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--clr-gold-600);
+  color: var(--clr-gold-400);
+}
+
+.btn-outline:hover {
+  background: rgba(201,162,39,0.1);
+  border-color: var(--clr-gold-400);
+  box-shadow: 0 0 16px rgba(201,162,39,0.2);
+}
+
+/* Ghost — subtle */
+.btn-ghost {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-text-secondary);
+}
+
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.08);
+  color: var(--clr-text-primary);
+  border-color: var(--clr-border-hover);
+}
+
+/* Back button variant */
+.back-button {
+  margin: var(--sp-6) 0 var(--sp-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--clr-text-secondary);
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: color var(--dur-fast) ease, gap var(--dur-fast) var(--ease-bounce);
+  padding: 0;
+}
+
+.back-button:hover {
+  color: var(--clr-gold-400);
+  gap: var(--sp-3);
+}
+
+/* ── 11. COUNTRIES GRID ───────────────────────────────────── */
+.countries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 28px;
+  margin-top: var(--sp-6);
+
+  /* Staggered entrance animation */
+  animation: grid-in var(--dur-slow) var(--ease-smooth) both;
+}
+
+@keyframes grid-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── 12. COUNTRY CARD ────────────────────────────────────── */
+.country-card {
+  background: var(--clr-bg-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition:
+    transform       var(--dur-base) var(--ease-smooth),
+    box-shadow      var(--dur-base) var(--ease-smooth),
+    border-color    var(--dur-base) var(--ease-smooth);
+
+  /* Stagger via inline style --i in JS: animation-delay: calc(var(--i) * 60ms) */
+  animation: card-reveal 0.5s var(--ease-smooth) both;
+  animation-delay: var(--card-delay, 0ms);
+
+  position: relative;
+}
+
+@keyframes card-reveal {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Gold border sweep on hover */
+.country-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px; /* border-image trick */
+  background: linear-gradient(135deg, var(--clr-gold-600), transparent, var(--clr-gold-600));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-smooth);
+  pointer-events: none;
+}
+
+.country-card:hover::before { opacity: 1; }
+
+.country-card:hover {
+  transform: translateY(-10px) scale(1.01);
+  box-shadow: var(--shadow-hover), var(--shadow-glow);
+  background: var(--clr-bg-elevated);
+}
+
+/* Flag image */
+.country-flag {
+  width: 100%;
+  height: 168px;
+  object-fit: cover;
+  display: block;
+
+  /* Slight vignette at bottom */
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, rgba(0,0,0,0.4) 100%);
+  mask-image: linear-gradient(to bottom, black 60%, rgba(0,0,0,0.4) 100%);
+
+  transition: transform var(--dur-slow) var(--ease-smooth);
+}
+
+.country-card:hover .country-flag {
+  transform: scale(1.06);
+}
+
+/* Info panel */
+.country-info {
+  padding: var(--sp-6);
+}
+
+.country-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--clr-text-primary);
+  margin-bottom: var(--sp-3);
+
+  /* Trim to one line with ellipsis for long names */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.country-detail {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--clr-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+  letter-spacing: 0.01em;
+}
+
+/* Tiny icon inside detail rows */
+.country-detail .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--clr-gold-500);
+  flex-shrink: 0;
+}
+
+/* Population number — mono weight for numerals */
+.country-detail.population {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* Region badge pill */
+.region-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-top: var(--sp-3);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  background: rgba(201,162,39,0.1);
+  color: var(--clr-gold-400);
+  border: 1px solid rgba(201,162,39,0.2);
+}
+
+/* ── 13. LOADING SPINNER ─────────────────────────────────── */
+.spinner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 60vh;
+  gap: var(--sp-5);
+}
+
+/* Double-ring spinner with gold accent */
+.spinner-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.06);
+  border-top-color: var(--clr-gold-500);
+  animation: spin 0.9s linear infinite;
+  box-shadow: 0 0 20px rgba(201,162,39,0.25);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner-text {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--clr-text-muted);
+  animation: pulse-text 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-text {
+  0%, 100% { opacity: 0.4; }
+  50%       { opacity: 1; }
+}
+
+/* ── 14. COUNTRY DETAIL PAGE ─────────────────────────────── */
+.detail-container {
+  background: var(--clr-bg-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: 0 32px 72px rgba(0,0,0,0.6);
+  margin: var(--sp-8) 0;
+  animation: slide-up 0.5s var(--ease-smooth) both;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Dark cinematic header banner */
+.detail-header {
+  position: relative;
+  height: 300px;
+
+  /* Deep gradient backdrop — flag bleeds into this in JS as bg-image */
+  background: linear-gradient(135deg, #0d1117 0%, #1a2235 60%, #0f172a 100%);
+  overflow: hidden;
+
+  display: flex;
+  align-items: flex-end;
+  padding: var(--sp-10) var(--sp-10) var(--sp-8);
+}
+
+/* Decorative diagonal accent strip */
+.detail-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(201,162,39,0.06) 0%,
+    transparent 50%,
+    rgba(59,126,255,0.05) 100%
+  );
+  pointer-events: none;
+}
+
+/* Blurred flag used as ambient background (set via JS as inline style) */
+.detail-header-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(32px) brightness(0.25) saturate(1.4);
+  transform: scale(1.1); /* prevent blur edges from showing */
+  z-index: 0;
+}
+
+/* Flag card — floats bottom-right, elevated with shadow */
+.detail-flag-large {
+  position: absolute;
+  right: var(--sp-10);
+  bottom: -36px;
+  width: 190px;
+  height: 126px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 48px rgba(0,0,0,0.5), 0 0 0 3px rgba(201,162,39,0.25);
+  z-index: 2;
+  transition: transform var(--dur-base) var(--ease-bounce);
+}
+
+.detail-flag-large:hover { transform: scale(1.03) rotate(-1deg); }
+
+/* Text content sits above bg layers */
+.detail-header-content {
+  position: relative;
+  z-index: 2;
+}
+
+.detail-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--clr-text-primary);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  line-height: 1.1;
+  margin-bottom: var(--sp-2);
+}
+
+.detail-sub {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-gold-400);
+  opacity: 0.85;
+}
+
+/* Body section */
+.detail-body {
+  padding: 72px var(--sp-10) var(--sp-10);
+}
+
+/* Info grid of stat cards */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: var(--sp-5);
+  margin-bottom: var(--sp-10);
+}
+
+/* Individual stat card */
+.info-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: var(--sp-5);
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Left accent stripe */
+.info-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 12px; bottom: 12px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, var(--clr-gold-500), transparent);
+}
+
+.info-card:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: var(--clr-border-hover);
+}
+
+/* Label / Value typography */
+.info-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--clr-text-muted);
+  margin-bottom: var(--sp-2);
+}
+
+.info-value {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--clr-text-primary);
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+/* ── 15. BORDER COUNTRY BADGES ───────────────────────────── */
+.border-countries {
+  margin-top: var(--sp-8);
+  border-top: 1px solid var(--clr-border);
+  padding-top: var(--sp-6);
+}
+
+.border-countries h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--clr-text-primary);
+  margin-bottom: var(--sp-4);
+}
+
+.badge-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+}
+
+/* Badge pill */
+.badge {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--clr-border);
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--clr-text-secondary);
+  box-shadow: var(--shadow-badge);
+  transition:
+    background      var(--dur-fast) ease,
+    color           var(--dur-fast) ease,
+    border-color    var(--dur-fast) ease,
+    transform       var(--dur-fast) var(--ease-bounce),
+    box-shadow      var(--dur-fast) ease;
+}
+
+.badge:hover {
+  background: rgba(201,162,39,0.12);
+  color: var(--clr-gold-300);
+  border-color: var(--clr-gold-600);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 16px rgba(201,162,39,0.2);
+}
+
+/* ── 16. ERROR PAGE ──────────────────────────────────────── */
+.error-page {
+  text-align: center;
+  padding: 100px 20px;
+  animation: grid-in 0.5s var(--ease-smooth) both;
+}
+
+.error-code {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 12vw, 9rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--clr-gold-500), var(--clr-gold-300));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0.25;
+  line-height: 1;
+}
+
+.error-message {
+  font-size: 1.1rem;
+  color: var(--clr-text-secondary);
+  margin-top: var(--sp-4);
+}
+
+/* ── 17. SKELETON LOADING PLACEHOLDERS ───────────────────── */
+/* Use these on cards while data loads — add class .skeleton */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.09) 50%,
+    rgba(255,255,255,0.04) 75%
+  );
+  background-size: 400% 100%;
+  animation: skeleton-wave 1.6s ease infinite;
+  border-radius: var(--radius-sm);
+  color: transparent !important;
+}
+
+@keyframes skeleton-wave {
+  0%   { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+
+/* ── 18. TOOLTIP ─────────────────────────────────────────── */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) scale(0.9);
+  background: var(--clr-bg-elevated);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-text-primary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast) ease, transform var(--dur-fast) var(--ease-bounce);
+  box-shadow: var(--shadow-card);
+  z-index: 100;
+}
+
+[data-tooltip]:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+/* ── 19. UTILITY CLASSES ─────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  border: 0;
+}
+
+.text-gold   { color: var(--clr-gold-400); }
+.text-muted  { color: var(--clr-text-muted); }
+.text-small  { font-size: 0.82rem; }
+.fw-bold     { font-weight: 700; }
+.mt-auto     { margin-top: auto; }
+
+/* ── 20. FOCUS VISIBLE (ACCESSIBILITY) ───────────────────── */
+:focus-visible {
+  outline: 2px solid var(--clr-gold-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── 21. RESPONSIVE BREAKPOINTS ──────────────────────────── */
+@media (max-width: 1024px) {
+  .detail-header { padding: var(--sp-8); height: auto; min-height: 240px; }
+  .detail-body   { padding: 72px var(--sp-8) var(--sp-8); }
+}
+
+@media (max-width: 768px) {
+  /* Header: stack vertically */
+  .detail-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--sp-6);
+    min-height: auto;
+  }
+
+  /* Flag fills full width on mobile */
+  .detail-flag-large {
+    position: static;
+    width: 100%;
+    height: 160px;
+    margin-top: var(--sp-5);
+    border-radius: var(--radius-md);
+  }
+
+  .detail-body {
+    padding: var(--sp-8) var(--sp-5) var(--sp-5);
+  }
+
+  /* Full-width search & filter */
+  .header-actions   { flex-direction: column; }
+  .search-bar       { width: 100%; }
+  .filter-select    { width: 100%; }
+
+  /* Tighter grid on mobile */
+  .countries-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .countries-grid { grid-template-columns: 1fr; }
+  .detail-title   { font-size: 1.6rem; }
+}
+
+/* ── 22. REDUCED MOTION PREFERENCE ──────────────────────── */
+/* Respect user's OS accessibility setting                   */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
